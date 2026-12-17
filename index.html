@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ridge Supply | Trail Essentials</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbfaf5;color:#1c362c;font:16px Arial,sans-serif}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button{background:none;border:0;padding:0}
+header,footer,.row,nav,.step{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header,main,footer{width:min(1180px,90%);margin:auto}
+header{height:90px;border-bottom:1px solid #ccd1c7}
+.logo{display:flex;align-items:center;gap:10px;font:bold 25px Georgia;letter-spacing:-1px}
+nav{gap:30px;font-size:15px}
+.pill,.action{border-radius:40px;background:#1c392f;color:white;padding:13px 21px;font-weight:bold;font-size:15px}
+.pill{display:flex;align-items:center;gap:9px}
+#count{background:#f9db97;color:#22392d;padding:2px 6px;border-radius:20px;font-size:13px}
+.intro{padding:54px 0 35px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(44px,6vw,84px)/1.04 Georgia;letter-spacing:-.055em;margin:14px 0}
+small{font: bold 12px monospace;text-transform:uppercase;letter-spacing:2px;color:#a44422}
+p,footer{color:#5a675f;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.art{border-radius:16px;margin-bottom:21px;width:100%;display:block}
+h2{font: bold 23px Georgia;letter-spacing:-.6px}
+.card p{font-size:14px;margin:7px 0 18px}
+.card button,.step{border:1px solid #254334;border-radius:30px;padding:12px 20px;width:100%;font-weight:bold}
+.card button:hover,.action:hover,.pill:hover{background:#385647;color:white}
+footer{border-top:1px solid #ccd1c7;margin-top:48px;padding:24px 0;font-size:13px}
+dialog{border:none;border-radius:20px;width:min(510px,95%);padding:30px;background:#fbfaf5;color:inherit;max-height:92vh}
+dialog::backdrop{background:#14272085}
+dialog h2{font-size:32px}
+dialog p{font-size:14px;margin:14px 0}
+.line{border-top:1px solid #ccd1c7;padding:20px 0;margin-top:14px}
+.step{width:auto;padding:5px 12px;gap:12px}
+.step button,#close{font-size:24px;min-width:26px}
+.action{width:100%;margin-top:12px}
+.light{background:#e5eadf;color:#214032}
+.error{color:#9d3212}
+#notice{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#1c392f;color:white;border-radius:25px;padding:14px 22px;white-space:nowrap}
+#notice:empty{display:none}
+@media(max-width:740px){.grid{grid-template-columns:1fr;gap:36px}.intro{padding:32px 0}.logo{font-size:19px;gap:4px}.logo svg{width:32px}nav{gap:12px;font-size:13px}.pill{padding:10px;font-size:13px}.pill svg{display:none}header{height:76px}footer{flex-wrap:wrap}.art{max-height:380px}dialog{padding:20px}}
+</style>
+<header><a class="logo" href="/"><svg width="47" height="36" viewBox="0 0 48 36"><circle fill="#d46a36" cx="32" cy="11" r="9"/><path fill="#1c392f" d="M0 32 18 3 30 22 35 14 48 32H35L18 11 6 32ZM11 32l8-13 10 13Z"/></svg>Ridge Supply</a>
+<nav><button id="orders">Orders</button><button class="pill" id="bag"><svg width="18" height="20" viewBox="0 0 20 22" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M3 7H17L19 21H1ZM6 8V5a4 4 0 0 1 8 0V8"/></svg>Cart <span id="count">0</span></button></nav></header>
+<main><div class="intro"><small>Field collection &nbsp; / &nbsp; 01</small><h1>Trail essentials</h1><p>Everyday layers for slow mornings and long walks.</p></div><div class="grid" id="shop"></div></main>
+<footer><span>Ridge Supply &nbsp; / &nbsp; Demo store</span><span>Simulated checkout · No real charges</span></footer>
+<dialog aria-labelledby="title"><div class="row"><h2 id="title"></h2><button aria-label="Close" id="close">×</button></div><div id="body"></div><p class="error" role="alert"></p></dialog>
+<div id="notice" role="status"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="fabric"><feTurbulence type="fractalNoise" baseFrequency=".52" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="soft-light"/></filter>
+<linearGradient id="pine"><stop stop-color="#163e32"/><stop offset=".48" stop-color="#426956"/><stop offset="1" stop-color="#1b4237"/></linearGradient>
+<linearGradient id="rust" x2=".5" y2="1"><stop stop-color="#ed8f4d"/><stop offset="1" stop-color="#a73e1f"/></linearGradient>
+<pattern id="plaid" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#e7b04d"/><path stroke="#663c25" opacity=".75" stroke-width="20" d="M20 0V60M0 20H60"/><path stroke="#ffedc8" stroke-width="4" d="M47 0V60M0 47H60"/><path stroke="#192f25" d="M40 0V60M0 40H60"/></pattern>
+<g id="badge"><circle r="34" fill="#f3dbab"/><circle cy="-13" cx="9" r="9" fill="#e37838"/><path d="M-31 8-10-18 1-3 10-10 30 12H-29Z" fill="#24483a"/><text y="22" text-anchor="middle" font-family="monospace" font-size="9" font-weight="bold">RIDGE</text></g>
+</defs></svg>
+<script>
+const products={
+ shirt:['Summit Tee','Forest green','rgb(218,226,211)',`<path fill="url(#pine)" d="M155 51Q200 68 245 51L307 77 358 154 302 190 277 157 283 337Q200 347 117 337L123 157 98 190 42 154 93 77Z"/>
+ <path fill="#123929" d="M155 51Q200 68 245 51Q203 131 155 51"/>
+ <path fill="none" stroke="#112e25" opacity=".6" stroke-width="3" d="M148 54Q199 146 252 54M94 80Q123 110 123 157M306 80Q277 110 277 157M118 328Q200 338 282 328M48 146L104 182M352 146L296 182"/>
+ <use href="#badge" transform="translate(200 170) scale(1.31)"/>`],
+ hat:['Basecamp Cap','Burnt orange','#f2dfcf',`<path fill="#84301d" d="M103 229Q181 131 333 230Q300 320 103 229"/>
+ <path fill="url(#rust)" d="M94 224Q99 88 223 84Q343 87 334 236Q261 195 94 224"/>
+ <path stroke="#84351b" stroke-width="2" fill="none" d="M223 85Q264 107 252 215M223 85Q137 101 127 218"/>
+ <ellipse fill="#9e381a" cx="223" cy="84" rx="13" ry="6"/>
+ <path fill="url(#rust)" stroke="#9f3a1a" stroke-width="2" d="M94 220Q168 193 253 215Q197 306 64 273Q21 262 94 220"/>
+ <path fill="none" stroke="#f4b376" stroke-dasharray="3 3" d="M86 233Q29 269 121 270Q192 272 237 224"/>
+ <use href="#badge" transform="translate(181 159) skewX(-10)"/>`],
+ scarf:['Highland Scarf','Ochre plaid','#e8e4d8',`<g transform="rotate(17 200 190)"><rect x="104" y="56" width="155" height="250" rx="12" fill="url(#plaid)"/><path stroke="#986031" stroke-width="31" stroke-dasharray="3 3" d="M110 315H255"/><rect x="119" y="62" width="153" height="226" rx="12" opacity=".3"/></g>
+ <g transform="rotate(-16 200 190)"><rect x="140" y="57" width="154" height="241" rx="8" fill="url(#plaid)"/><path stroke="#bd8031" stroke-width="37" stroke-dasharray="4 2" d="M143 314H292"/><rect x="233" y="253" width="50" height="29" fill="#f7ecd3"/><text x="242" y="272" font-size="11" font-family="monospace">RIDGE</text></g>`]
+}
+const $=s=>document.querySelector(s), modal=$('dialog'), content=$('#body')
+const money=n=>'$'+(n/100).toFixed(2)
+let prices={}, timer, busy=false
+const load=key=>JSON.parse(localStorage.getItem('ridge:'+key)||'{}')
+const save=(key,data)=>localStorage.setItem('ridge:'+key,JSON.stringify(data))
+async function api(path,data){
+ const response=await fetch(path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
+ const value=await response.json()
+ if(!response.ok) throw new Error(value.error)
+ return value
+}
+function show(title,html){
+ $('#title').textContent=title
+ content.innerHTML=html
+ $('.error').textContent=''
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+function count(){
+ $('#count').textContent=Object.values(load('cart')).reduce((a,b)=>a+b,0)
+}
+function change(k,n){
+ const cart=load('cart')
+ cart[k]=Math.min(99,(cart[k]||0)+n)
+ if(cart[k]<=0)delete cart[k]
+ save('cart',cart)
+ count()
+}
+function bag(review=false){
+ const cart=Object.entries(load('cart'))
+ if(!cart.length)return show('Your cart','<p>Your cart is empty.</p><button class="action" data-dismiss>Browse products</button>')
+ const total=cart.reduce((sum,[k,n])=>sum+prices[k]*n,0)
+ const lines=cart.map(([k,n])=>{
+ const name=products[k][0]
+ return `<div class="line"><div class="row"><b>${name} × ${n}</b>${money(prices[k]*n)}</div>
+ ${review?'':`<p class="row"><button data-remove="${k}">Remove</button><span class="step"><button aria-label="Decrease ${name}" data-less="${k}">−</button>${n}<button aria-label="Increase ${name}" data-more="${k}" ${n>=99?'disabled':''}>+</button></span></p>`}</div>`
+ }).join('')
+ show(review?'Checkout':'Your cart',lines+`<div class="line row"><b>Total</b><b>${money(total)}</b></div>`+
+ (review?`<p>This demo records a simulated payment. No card or shipping information is needed.</p><button class="action" id="pay">Place demo order · ${money(total)}</button><button class="action light" id="edit">Edit cart</button>`:'<button class="action" id="review">Checkout</button>'))
+}
+function details(order){
+ const lines=order.items.map(i=>`<p class="row">${products[i.sku][0]} × ${i.quantity}<span>${money(i.unit_cents*i.quantity)}</span></p>`).join('')
+ const events=order.transactions.map(t=>`<div class="row">${t.kind==='charge'?'Payment':'Refund'}<span>${money(t.cents)}</span></div>`).join('')
+ return `<section class="line"><div class="row"><b>Order #${order.id}</b><small>${order.status}</small></div><p>${order.transactions[0].recorded} UTC</p>${lines}${events}
+ ${order.status==='paid'?`<button class="action light" data-cancel="${order.id}">Cancel order</button>`:''}</section>`
+}
+async function historyView(){
+ const ids=Object.keys(load('receipts')).filter(id=>/^\d+$/.test(id)).reverse()
+ show('Order history','<p>Loading…</p>')
+ const rows=await Promise.all(ids.map(async id=>{
+ try{return details(await api('/orders/'+id))}
+ catch{return '<p>Order #'+id+' could not be loaded.</p>'}
+ }))
+ if(modal.open && $('#title').textContent==='Order history')
+ show('Order history','<p>Demo receipts are saved in this browser only.</p>'+(rows.join('')||'<p>No orders yet.</p>'))
+}
+$('#orders').onclick=historyView
+$('#bag').onclick=()=>bag()
+$('#close').onclick=()=>{if(!busy)modal.close()}
+modal.oncancel=e=>{if(busy)e.preventDefault()}
+content.onclick=async e=>{
+ const b=e.target.closest('button')
+ if(!b||busy)return
+ const d=b.dataset
+ if('dismiss' in d)return modal.close()
+ if(b.id==='review')return bag(true)
+ if(b.id==='edit')return bag()
+ if(b.id==='history')return historyView()
+ if(d.more||d.less||d.remove){
+ change(d.more||d.less||d.remove,d.more?1:d.less?-1:-99)
+ return bag()
+ }
+ if(d.cancel)return show('Cancel order #'+d.cancel+'?',`<p>The full simulated payment will be refunded. This cannot be undone.</p><button class="action" data-confirm="${d.cancel}">Confirm refund</button><button class="action light" id="history">Keep order</button>`)
+ busy=true
+ b.disabled=true
+ try{
+ const receipts=load('receipts')
+ if(b.id==='pay'){
+ const order=await api('/orders',{items:load('cart')})
+ receipts[order.id]=order.receipt
+ save('receipts',receipts)
+ save('cart',{})
+ count()
+ show('Order confirmed',details(order)+'<button class="action" id="history">View orders</button>')
+ }else if(d.confirm){
+ const order=await api('/orders/'+d.confirm+'/cancel',{receipt:receipts[d.confirm]})
+ show('Order cancelled',details(order)+'<button class="action" id="history">View orders</button>')
+ }
+ }catch(err){$('.error').textContent=err.message+' Check order history before retrying.'}
+ finally{busy=false;b.disabled=false}
+}
+async function start(){
+ prices=await api('/catalog')
+ count()
+ for(const [k,[name,color,bg,art]] of Object.entries(products)){
+ $('#shop').insertAdjacentHTML('beforeend',`<article class="card">
+ <svg class="art" style="background:${bg}" viewBox="0 0 400 390" aria-label="${color} ${name}" role="img"><g style="filter:drop-shadow(3px 11px 8px #30211130)"><g filter="url(#fabric)">${art}</g></g></svg>
+ <div class="row"><h2>${name}</h2><b>${money(prices[k])}</b></div><p>${color}</p><button data-add="${k}" aria-label="Add ${name} to cart">＋ &nbsp; Add to cart</button></article>`)
+ }
+}
+$('#shop').onclick=e=>{
+ const k=e.target.dataset.add
+ if(!k)return
+ const full=load('cart')[k]>=99
+ change(k,1)
+ $('#notice').textContent=full?'Limit of 99 per item':products[k][0]+' added to cart'
+ clearTimeout(timer)
+ timer=setTimeout(()=>$('#notice').textContent='',1800)
+}
+window.addEventListener('storage',count)
+start().catch(()=>$('#shop').textContent='Unable to load the store. Check the server and allow browser storage.')
+</script></html>
